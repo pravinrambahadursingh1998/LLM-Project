@@ -1,0 +1,29 @@
+<h1>Employee Listing</h1>
+<button type="button" class="btn btn-primary btn-sm" style="margin-left: 85%">Small button</button>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Sr.no</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Contact.No</th>
+            <th scope="col">Country</th>
+            <th scope="col">State</th>
+            <th scope="col">City</th>
+            <th scope="col">Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let get_employee_data_new of getEmployeeList; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.name : '-'}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.email : '-'}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.contact_no : '-'}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.country : '-'}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.state : '-'}}</td>
+            <td>{{!!get_employee_data_new ? get_employee_data_new.city : '-'}}</td>
+             <td>{{!!get_employee_data_new ? get_employee_data_new.role : '-'}}</td>
+        </tr>
+    </tbody>
+</table>
