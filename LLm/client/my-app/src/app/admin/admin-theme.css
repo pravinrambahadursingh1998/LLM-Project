@@ -1,0 +1,15 @@
+/* Admin dashboard theme — matches auth palette */
+:root {
+  --admin-primary: #0b2d5b;
+  --admin-primary-dark: #071f3f;
+  --admin-accent: #4a90d9;
+  --admin-accent-light: #63b4f0;
+  --admin-bg: #eef1f5;
+  --admin-sidebar: #1a3a5c;
+  --admin-sidebar-hover: #234a72;
+  --admin-text: #2d3748;
+  --admin-text-muted: #718096;
+  --admin-border: #e2e8f0;
+  --admin-card: #ffffff;
+  --admin-crown: #f6c90e;
+}

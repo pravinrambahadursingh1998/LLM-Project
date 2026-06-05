@@ -1,44 +1,97 @@
-/* body {
-    font-family: sans-serif;
-    margin: 20px;
-    background-color: #f4f4f4;
-} */
-
-h1 {
-    color: #333;
-    text-align: center;
+.employee-page {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 40, 100, 0.06);
+  overflow: hidden;
 }
 
-table {
-    width: 80%;
-    margin: 20px auto; 
-    border-collapse: collapse; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    background-color: #fff;
+.employee-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-
-/* Style for table headers */
-th {
-    background-color: #007bff;
-    color: white;
-    padding: 12px 15px;
-    text-align: left;
-    border: 1px solid #ddd;
+.employee-header h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2d3748;
 }
 
-/* Style for table data cells */
-td {
-    padding: 12px 15px;
-    border: 1px solid #ddd;
+.employee-header p {
+  margin: 0;
+  font-size: 12px;
+  color: #718096;
 }
 
-/* Add hover effect to rows */
-tbody tr:hover {
-    background-color: #f1f1f1;
+.employee-add-btn {
+  background: #0b2d5b;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
-/* Add striped rows for better readability */
-tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
+.employee-add-btn:hover {
+  background: #071f3f;
+}
+
+.employee-table-wrap {
+  overflow-x: auto;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.employee-table th {
+  background: #eef1f5;
+  color: #2d3748;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #4a5568;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.employee-table tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.employee-table tbody tr:nth-child(even):hover {
+  background: #f7fafc;
+}
+
+.employee-empty {
+  text-align: center;
+  color: #718096;
+  padding: 32px !important;
+}
+
+@media (max-width: 576px) {
+  .employee-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

@@ -1,29 +1,44 @@
-<h1>Employee Listing</h1>
-<button type="button" class="btn btn-primary btn-sm" style="margin-left: 85%">Small button</button>
+<div class="employee-page card">
+  <div class="employee-header">
+    <div>
+      <h2>Employee Listing</h2>
+      <p>View and manage all employee records</p>
+    </div>
+    <button type="button" class="employee-add-btn">Add Employee</button>
+  </div>
 
-<table class="table">
-    <thead>
+  <div class="employee-table-wrap">
+    <table class="employee-table">
+      <thead>
         <tr>
-            <th scope="col">Sr.no</th>
-            <th scope="col">Name</th>
-            <th scope="col">Email</th>
-            <th scope="col">Contact.No</th>
-            <th scope="col">Country</th>
-            <th scope="col">State</th>
-            <th scope="col">City</th>
-            <th scope="col">Role</th>
+          <th scope="col">Sr.no</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Contact.No</th>
+          <th scope="col">Country</th>
+          <th scope="col">State</th>
+          <th scope="col">City</th>
+          <th scope="col">Role</th>
         </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let get_employee_data_new of getEmployeeList; let i = index">
-            <td>{{i+1}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.name : '-'}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.email : '-'}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.contact_no : '-'}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.country : '-'}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.state : '-'}}</td>
-            <td>{{!!get_employee_data_new ? get_employee_data_new.city : '-'}}</td>
-             <td>{{!!get_employee_data_new ? get_employee_data_new.role : '-'}}</td>
-        </tr>
-    </tbody>
-</table>
+      </thead>
+      <tbody>
+        @for (get_employee_data_new of getEmployeeList; track $index; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ get_employee_data_new?.name || '-' }}</td>
+            <td>{{ get_employee_data_new?.email || '-' }}</td>
+            <td>{{ get_employee_data_new?.contact_no || '-' }}</td>
+            <td>{{ get_employee_data_new?.country || '-' }}</td>
+            <td>{{ get_employee_data_new?.state || '-' }}</td>
+            <td>{{ get_employee_data_new?.city || '-' }}</td>
+            <td>{{ get_employee_data_new?.role || '-' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="employee-empty">No employees found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

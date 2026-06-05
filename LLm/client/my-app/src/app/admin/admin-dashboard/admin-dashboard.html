@@ -1,0 +1,161 @@
+<div class="dashboard-page">
+  <div class="ai-hero card">
+    <div class="ai-hero-content">
+      <div class="ai-hero-badge">
+        <svg class="ai-sparkle-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+        </svg>
+        AI Control Center
+      </div>
+      <h2>Monitor your LLM & Voice AI platform</h2>
+      <p>Track models, token usage, voice agents, PBX calls, and system health in real time.</p>
+    </div>
+    <div class="ai-hero-status">
+      <span class="ai-badge ai-badge--online ai-badge--pulse">System Online</span>
+      <span class="ai-hero-uptime">99.9% uptime</span>
+    </div>
+  </div>
+
+  <div class="row dashboard-stats">
+    @for (stat of stats; track stat.label) {
+      <div class="col-md-6 col-lg-3">
+        <a [routerLink]="stat.route" class="stat-card card">
+          <div class="stat-card-icon stat-card-icon--{{ stat.icon }}">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div class="stat-card-body">
+            <span class="stat-card-value">{{ stat.value }}</span>
+            <span class="stat-card-label">{{ stat.label }}</span>
+            <span class="stat-card-change">{{ stat.change }}</span>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+
+  <div class="card pbx-panel">
+    <div class="pbx-panel-header">
+      <div>
+        <span class="pbx-panel-badge">Voice & PBX</span>
+        <h3>PBX Integration Hub</h3>
+        <p>Configure SIP trunks, AI voice agents, and call flows — built for your future telephony stack.</p>
+      </div>
+      <a routerLink="/admin/voice-agents" class="panel-link">Manage voice AI</a>
+    </div>
+    <div class="pbx-stats">
+      @for (item of pbxStats; track item.label) {
+        <a [routerLink]="item.route" class="pbx-stat">
+          <span class="pbx-stat-value">{{ item.value }}</span>
+          <span class="pbx-stat-label">{{ item.label }}</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card dashboard-panel">
+        <div class="panel-header">
+          <h3>Token Usage (7 days)</h3>
+          <a routerLink="/admin/analytics" class="panel-link">View analytics</a>
+        </div>
+        <div class="token-chart">
+          @for (bar of tokenUsage; track bar.day) {
+            <div class="token-chart-col">
+              <div class="token-chart-bar" [style.height.%]="bar.value"></div>
+              <span class="token-chart-label">{{ bar.day }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="card dashboard-panel">
+        <div class="panel-header">
+          <h3>Recent AI Queries</h3>
+          <a routerLink="/admin/conversations" class="panel-link">View all</a>
+        </div>
+        <div class="query-table-wrap">
+          <table class="query-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Prompt</th>
+                <th>Model</th>
+                <th>Tokens</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (q of recentQueries; track q.user) {
+                <tr>
+                  <td>{{ q.user }}</td>
+                  <td class="query-prompt">{{ q.prompt }}</td>
+                  <td><span class="model-tag">{{ q.model }}</span></td>
+                  <td>{{ q.tokens }}</td>
+                  <td class="query-time">{{ q.time }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card dashboard-panel">
+        <div class="panel-header">
+          <h3>AI Models</h3>
+          <a routerLink="/admin/models" class="panel-link">Manage</a>
+        </div>
+        <ul class="model-list">
+          @for (model of models; track model.name) {
+            <li class="model-item">
+              <div class="model-item-top">
+                <strong>{{ model.name }}</strong>
+                <span
+                  class="ai-badge"
+                  [class.ai-badge--online]="model.status === 'online'"
+                  [class.ai-badge--offline]="model.status === 'offline'"
+                >
+                  {{ model.status }}
+                </span>
+              </div>
+              <p class="model-provider">{{ model.provider }}</p>
+              <div class="model-meta">
+                <span>Latency: {{ model.latency }}</span>
+                <span>{{ model.usage }}% usage</span>
+              </div>
+              <div class="ai-usage-bar">
+                <div class="ai-usage-bar-fill" [style.width.%]="model.usage"></div>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="card dashboard-panel system-health">
+        <h3>System Health</h3>
+        <ul class="health-list">
+          <li>
+            <span>API Gateway</span>
+            <span class="health-ok">Healthy</span>
+          </li>
+          <li>
+            <span>Vector DB</span>
+            <span class="health-ok">Healthy</span>
+          </li>
+          <li>
+            <span>Embedding Service</span>
+            <span class="health-ok">Healthy</span>
+          </li>
+          <li>
+            <span>Local LLM Node</span>
+            <span class="health-warn">Degraded</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

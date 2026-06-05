@@ -159,11 +159,21 @@ export class Signup implements OnInit {
     this.authService
       .submitRegistration(obj)
       .subscribe({
-        next: () => {
+        next: (res) => {
           this.isLoading = false;
           this.helper.hideSpinner();
-          this.helper.showSuccess('Account created successfully! Please sign in.');
-          setTimeout(() => this.router.navigate(['/login']), 1500);
+          if (res?.success === true) {
+            this.helper.showSuccess(res?.message || 'Registration request submitted successfully please wait for approval You Will Get An Email When Your Account Is Approved');
+            // setTimeout(() => this.router.navigate(['/login']), 1500);
+            this.signupForm.reset();
+            this.showTermsModal = false;
+            this.activeTerms = null;
+            this.router.navigate(['/login']);
+            return;
+          }else{
+            this.helper.showError(res?.message || 'Registration failed.');
+          }
+          
         },
         error: (err) => {
           this.isLoading = false;

@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { EmployeeService } from '../employee-service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-employee-listing',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './employee-listing.html',
   styleUrl: './employee-listing.css',
   standalone:true

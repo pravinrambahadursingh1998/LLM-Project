@@ -4,13 +4,13 @@ const bcrypt = require("bcryptjs");
 
 const addRegistration = async (req, res) => {
   console.log('req.body', req.body);
-  return false
+  // return false
   try {
    
     if (!req.body.first_name || !req.body.email || !req.body.password || !req.body.terms_version_id) {
       return res.status(400).json({
         message:
-          "first_name, email, password, and terms_version_id are required",
+          "Please fill all the required details",
         success: false,
       });
     }
@@ -22,7 +22,7 @@ const addRegistration = async (req, res) => {
 
     if (!termsVersion) {
       return res.status(400).json({
-        message: "Invalid or inactive terms version",
+        message: "Please accept the terms and conditions",
         success: false,
       });
     }
@@ -33,7 +33,7 @@ const addRegistration = async (req, res) => {
 
     if (existingRequest) {
       return res.status(409).json({
-        message: "A registration request with this email already exists",
+        message: "You have already submitted a registration request with this email",
         success: false,
       });
     }
@@ -55,7 +55,7 @@ const addRegistration = async (req, res) => {
     }).save();
 
     return res.status(201).json({
-      message: "Registration request submitted successfully",
+      message: "Registration request submitted successfully please wait for approval You Will Get An Email When Your Account Is Approved",
       success: true,
       registration,
     });

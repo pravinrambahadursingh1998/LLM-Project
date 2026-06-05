@@ -22,6 +22,12 @@ export interface RegistrationPayload {
   terms_version_id: number;
 }
 
+export interface ResetPasswordPayload {
+  email: string;
+  resetToken: string;
+  password: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -39,5 +45,17 @@ export class AuthService {
       `${API_BASE_URL}/api/registration/add_registration`,
       payload
     );
+  }
+
+  sendForgotPasswordOtp(email: string): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/forgot-password/send-otp`, { email });
+  }
+
+  verifyForgotPasswordOtp(email: string, otp: string): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/forgot-password/verify-otp`, { email, otp });
+  }
+
+  resetPassword(payload: ResetPasswordPayload): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/forgot-password/reset-password`, payload);
   }
 }

@@ -1,0 +1,60 @@
+<div class="mod-dash">
+  <div class="mod-hero mod-card" style="background: linear-gradient(135deg, #0b2d5b, #2e74b8)">
+    <div>
+      <h2>Banking System Dashboard</h2>
+      <p>Core banking operations — accounts, transactions, loans, and branches.</p>
+    </div>
+    <div class="mod-hero-badge">
+      <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="mod-row">
+    @for (s of stats; track s.label) {
+      <div class="mod-col-3">
+        <div class="mod-card mod-stat">
+          <div class="mod-stat-icon" [style.background]="s.color">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+          </div>
+          <div>
+            <span class="mod-stat-value">{{ s.value }}</span>
+            <span class="mod-stat-label">{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="mod-row">
+    <div class="mod-col-8">
+      <div class="mod-card mod-panel">
+        <h3>Recent Transactions</h3>
+        <ul class="mod-list">
+          @for (tx of recentTx; track tx.id) {
+            <li>
+              <div>
+                <strong>{{ tx.id }}</strong> — {{ tx.customer }}
+                <br /><small>{{ tx.type }} · {{ tx.amount }}</small>
+              </div>
+              <span class="mod-tag" [class.mod-tag--ok]="tx.status === 'Completed'" [class.mod-tag--warn]="tx.status === 'Pending'">{{ tx.status }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="mod-col-4">
+      <div class="mod-card mod-panel">
+        <h3>Quick Actions</h3>
+        <div class="mod-quick-grid">
+          @for (action of quickActions; track action) {
+            <a routerLink="/erp/banking/accounts" class="mod-quick-btn">{{ action }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

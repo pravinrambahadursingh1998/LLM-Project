@@ -38,7 +38,15 @@ export class Login {
 
     setTimeout(() => {
       this.isLoading = false;
-      this.router.navigate(['/employees']);
+      const username = data.username?.toLowerCase() || '';
+
+      if (username.includes('admin')) {
+        this.router.navigate(['/erp/hub']);
+      } else if (username.includes('ai')) {
+        this.router.navigate(['/user/dashboard']);
+      } else {
+        this.router.navigate(['/erp/hub']);
+      }
     }, 800);
   }
 }

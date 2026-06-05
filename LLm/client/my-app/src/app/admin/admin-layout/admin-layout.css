@@ -1,0 +1,384 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.admin-shell {
+  --sidebar-width: 272px;
+  --sidebar-collapsed-width: 76px;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--admin-bg);
+  display: flex;
+}
+
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  border: none;
+  z-index: 90;
+  cursor: pointer;
+}
+
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(99, 180, 240, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, #1a3a5c 0%, #0f2847 55%, #0b1f38 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  transition: width 0.25s ease, transform 0.25s ease;
+  box-shadow: 4px 0 28px rgba(0, 40, 100, 0.22);
+}
+
+.admin-sidebar-header {
+  flex-shrink: 0;
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-module-badge {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 10px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-brand-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(246, 201, 14, 0.15);
+}
+
+.admin-brand-text {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.admin-nav {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 12px;
+  overflow-y: auto;
+}
+
+.admin-nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 14px 0 8px 12px;
+}
+
+.admin-nav-label:first-child {
+  margin-top: 0;
+}
+
+.admin-menu {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-menu-link,
+.admin-hub-link,
+.admin-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-menu-link:hover,
+.admin-hub-link:hover,
+.admin-logout:hover {
+  background: var(--admin-sidebar-hover);
+  color: #fff;
+}
+
+.admin-menu-link--active {
+  background: var(--admin-accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(74, 144, 217, 0.35);
+}
+
+.admin-menu-icon {
+  width: 20px;
+  min-width: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-menu-text {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.admin-sidebar-footer {
+  flex-shrink: 0;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-switch-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0 0 4px 12px;
+}
+
+.admin-hub-link,
+.admin-logout {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.25s ease;
+}
+
+.admin-topbar {
+  flex-shrink: 0;
+  background: var(--admin-card);
+  border-bottom: 1px solid var(--admin-border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 40, 100, 0.04);
+}
+
+.admin-toggle-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--admin-bg);
+  color: var(--admin-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-toggle-btn:hover {
+  background: #e2e8f0;
+}
+
+.admin-topbar-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar-module {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--admin-accent);
+  margin-bottom: 2px;
+}
+
+.admin-topbar-title h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--admin-text);
+}
+
+.admin-topbar-title p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--admin-text-muted);
+  line-height: 1.4;
+}
+
+.admin-topbar-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: rgba(72, 187, 120, 0.12);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #276749;
+}
+
+.admin-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48bb78;
+  animation: admin-pulse 1.5s ease infinite;
+}
+
+@keyframes admin-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.admin-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: var(--admin-bg);
+  border-radius: 999px;
+}
+
+.admin-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--admin-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.admin-content {
+  flex: 1;
+  min-height: 0;
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Collapsed sidebar (desktop) — icons only */
+.admin-shell--collapsed .admin-sidebar {
+  width: var(--sidebar-collapsed-width);
+}
+
+.admin-shell--collapsed .admin-module-badge,
+.admin-shell--collapsed .admin-brand-text,
+.admin-shell--collapsed .admin-nav-label,
+.admin-shell--collapsed .admin-switch-label,
+.admin-shell--collapsed .admin-menu-text {
+  display: none;
+}
+
+.admin-shell--collapsed .admin-main {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.admin-shell--collapsed .admin-menu-link,
+.admin-shell--collapsed .admin-hub-link,
+.admin-shell--collapsed .admin-logout {
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Mobile */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-shell--mobile-open .admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .admin-main,
+  .admin-shell--collapsed .admin-main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-topbar {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .admin-topbar-title p {
+    display: none;
+  }
+
+  .admin-content {
+    padding: 16px;
+  }
+
+  .admin-status-pill,
+  .admin-user-name {
+    display: none;
+  }
+}

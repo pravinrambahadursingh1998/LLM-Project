@@ -1,0 +1,97 @@
+/* Shared AI dashboard components — matches auth/admin theme */
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ai-badge--online {
+  background: rgba(72, 187, 120, 0.15);
+  color: #276749;
+}
+
+.ai-badge--offline {
+  background: rgba(229, 62, 62, 0.12);
+  color: #c53030;
+}
+
+.ai-badge--pulse::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ai-pulse 1.5s ease infinite;
+}
+
+@keyframes ai-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.ai-prompt-chip {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #eef1f5;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #2d3748;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ai-prompt-chip:hover {
+  background: #e2e8f0;
+  border-color: #4a90d9;
+  color: #0b2d5b;
+}
+
+.ai-chat-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ai-chat-bubble--user {
+  margin-left: auto;
+  background: #0b2d5b;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-chat-bubble--assistant {
+  background: #eef1f5;
+  color: #2d3748;
+  border-bottom-left-radius: 4px;
+}
+
+.ai-chat-meta {
+  font-size: 10px;
+  color: #a0aec0;
+  margin-top: 4px;
+}
+
+.ai-usage-bar {
+  height: 8px;
+  background: #eef1f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ai-usage-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a90d9, #63b4f0);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.ai-sparkle-icon {
+  color: #f6c90e;
+}

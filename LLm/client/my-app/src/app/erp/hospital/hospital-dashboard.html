@@ -1,0 +1,60 @@
+<div class="mod-dash">
+  <div class="mod-hero mod-card" style="background: linear-gradient(135deg, #1a6b5c, #3aa88f)">
+    <div>
+      <h2>Hospital System Dashboard</h2>
+      <p>Healthcare management — patients, doctors, wards, pharmacy, and billing.</p>
+    </div>
+    <div class="mod-hero-badge">
+      <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="mod-row">
+    @for (s of stats; track s.label) {
+      <div class="mod-col-3">
+        <div class="mod-card mod-stat">
+          <div class="mod-stat-icon" [style.background]="s.color">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="mod-stat-value">{{ s.value }}</span>
+            <span class="mod-stat-label">{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="mod-row">
+    <div class="mod-col-8">
+      <div class="mod-card mod-panel">
+        <h3>Today's Appointments</h3>
+        <ul class="mod-list">
+          @for (appt of appointments; track appt.patient) {
+            <li>
+              <div>
+                <strong>{{ appt.patient }}</strong> — {{ appt.doctor }}
+                <br /><small>{{ appt.dept }} · {{ appt.time }}</small>
+              </div>
+              <span class="mod-tag mod-tag--info">Scheduled</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="mod-col-4">
+      <div class="mod-card mod-panel">
+        <h3>Quick Actions</h3>
+        <div class="mod-quick-grid">
+          @for (action of quickActions; track action) {
+            <a routerLink="/erp/hospital/patients" class="mod-quick-btn">{{ action }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

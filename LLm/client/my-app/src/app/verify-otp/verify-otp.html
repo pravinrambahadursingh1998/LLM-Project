@@ -1,0 +1,80 @@
+<div class="auth-page">
+  <div class="auth-crown">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#f6c90e">
+      <path d="M5 16L3 7l5.5 4L12 4l3.5 7L21 7l-2 9H5zm2.7-2h8.6l.9-4.1L12 11 6.8 9.9l.9 4.1z"/>
+    </svg>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-visual">
+      <div class="auth-sphere auth-sphere--lg"></div>
+      <div class="auth-sphere auth-sphere--md"></div>
+      <div class="auth-sphere auth-sphere--sm"></div>
+      <div class="auth-sphere auth-sphere--curve"></div>
+
+      <div class="auth-visual-content">
+        <h1>WELCOME</h1>
+        <h2>YOUR HEADLINE NAME</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+        </p>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-steps">
+        <span class="auth-step auth-step--done">1. Email</span>
+        <span class="auth-step-divider"></span>
+        <span class="auth-step auth-step--active">2. OTP</span>
+        <span class="auth-step-divider"></span>
+        <span class="auth-step">3. Password</span>
+      </div>
+
+      <h2>Verify OTP</h2>
+      <p class="auth-subtitle">
+        Enter the 6-digit code sent to
+        <span class="auth-email-highlight">{{ email }}</span>
+      </p>
+
+      <form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+        <div class="otp-inputs" formArrayName="digits">
+          @for (digit of otpDigits.controls; track $index) {
+            <input
+              #otpInput
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-input"
+              [class.otp-input--invalid]="otpSubmitted && otpForm.invalid"
+              [formControlName]="$index"
+              (input)="onDigitInput($event, $index)"
+              (keydown)="onDigitKeydown($event, $index)"
+              (paste)="onPaste($event)"
+            />
+          }
+        </div>
+
+        @if (otpSubmitted && otpForm.invalid) {
+          <p class="auth-field-error auth-field-error--center">Please enter the complete 6-digit OTP.</p>
+        }
+
+        <button type="submit" class="auth-btn-primary" [disabled]="isLoading">
+          {{ isLoading ? 'Verifying...' : 'Verify OTP' }}
+        </button>
+      </form>
+
+      <p class="auth-resend">
+        Didn't receive the code?
+        <button type="button" class="auth-link-btn" [disabled]="isResending" (click)="resendOtp()">
+          {{ isResending ? 'Resending...' : 'Resend OTP' }}
+        </button>
+      </p>
+
+      <p class="auth-footer">
+        <a routerLink="/forgot-password">Change email</a>
+        <span class="auth-footer-sep">|</span>
+        <a routerLink="/login">Back to Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
