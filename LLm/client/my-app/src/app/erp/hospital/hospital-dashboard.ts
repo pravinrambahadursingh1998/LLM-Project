@@ -22,5 +22,10 @@ export class HospitalDashboard {
     { patient: 'Sneha Reddy', doctor: 'Dr. Khan', time: '11:45 AM', dept: 'Pediatrics' },
   ];
 
-  quickActions = ['Add Patient', 'Book Appointment', 'Admit Patient', 'Generate Bill'];
+  quickActions = [
+    { label: 'Add Patient', link: '/erp/hospital/patients' },
+    { label: 'Add Doctor', link: '/erp/hospital/doctors' },
+    { label: 'Book Appointment', link: '/erp/hospital/appointments' },
+    { label: 'Generate Bill', link: '/erp/hospital/billing' },
+  ];
 }

@@ -22,5 +22,10 @@ export class EducationDashboard {
     { title: 'New Admissions', detail: '48 applications pending', type: 'Admission' },
   ];
 
-  quickActions = ['Add Student', 'Create Class', 'Fee Collection', 'Exam Schedule'];
+  quickActions = [
+    { label: 'Add Student', link: '/erp/education/students' },
+    { label: 'Add Faculty', link: '/erp/education/faculty' },
+    { label: 'Fee Collection', link: '/erp/education/fees' },
+    { label: 'Exam Schedule', link: '/erp/education/examinations' },
+  ];
 }

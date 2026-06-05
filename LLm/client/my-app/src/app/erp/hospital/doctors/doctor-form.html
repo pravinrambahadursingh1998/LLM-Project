@@ -1,0 +1,281 @@
+<div class="erp-form-page">
+  <div class="erp-form-card">
+    <div class="erp-form-header">
+      <div>
+        <h2>Doctor Management</h2>
+        <p>Add and manage hospital doctor records</p>
+      </div>
+      <div class="erp-form-actions">
+        @if (showForm) {
+          <button type="button" class="erp-btn erp-btn--secondary" (click)="toggleForm()">Cancel</button>
+        }
+        <button
+          type="button"
+          class="erp-btn erp-btn--primary"
+          [style.background]="'#1a6b5c'"
+          (click)="showForm ? onSubmit() : toggleForm()"
+          [disabled]="showForm && isSubmitting"
+        >
+          {{ showForm ? (isSubmitting ? 'Saving...' : 'Save Doctor') : 'Add Doctor' }}
+        </button>
+      </div>
+    </div>
+
+    @if (showForm) {
+      <div class="erp-form-body">
+        <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+          <div class="erp-form-grid">
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Employee ID <span>*</span></label>
+                <input
+                  type="text"
+                  class="erp-input"
+                  formControlName="employeeId"
+                  placeholder="e.g. DOC-2026-001"
+                  [class.erp-input--invalid]="isInvalid('employeeId')"
+                />
+                @if (isInvalid('employeeId')) {
+                  <p class="erp-field-error">{{ getError('employeeId') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Full Name <span>*</span></label>
+                <input
+                  type="text"
+                  class="erp-input"
+                  formControlName="fullName"
+                  placeholder="Dr. full name"
+                  [class.erp-input--invalid]="isInvalid('fullName')"
+                />
+                @if (isInvalid('fullName')) {
+                  <p class="erp-field-error">{{ getError('fullName') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Email <span>*</span></label>
+                <input
+                  type="email"
+                  class="erp-input"
+                  formControlName="email"
+                  placeholder="doctor@hospital.com"
+                  [class.erp-input--invalid]="isInvalid('email')"
+                />
+                @if (isInvalid('email')) {
+                  <p class="erp-field-error">{{ getError('email') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Contact Number <span>*</span></label>
+                <input
+                  type="tel"
+                  class="erp-input"
+                  formControlName="contactNumber"
+                  placeholder="10-digit mobile number"
+                  [class.erp-input--invalid]="isInvalid('contactNumber')"
+                />
+                @if (isInvalid('contactNumber')) {
+                  <p class="erp-field-error">{{ getError('contactNumber') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Gender <span>*</span></label>
+                <select
+                  class="erp-select"
+                  formControlName="gender"
+                  [class.erp-select--invalid]="isInvalid('gender')"
+                >
+                  <option value="" disabled>Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                @if (isInvalid('gender')) {
+                  <p class="erp-field-error">{{ getError('gender') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Department / Specialization <span>*</span></label>
+                <select
+                  class="erp-select"
+                  formControlName="department"
+                  [class.erp-select--invalid]="isInvalid('department')"
+                >
+                  <option value="" disabled>Select department</option>
+                  @for (dept of departments; track dept) {
+                    <option [value]="dept">{{ dept }}</option>
+                  }
+                </select>
+                @if (isInvalid('department')) {
+                  <p class="erp-field-error">{{ getError('department') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Qualification <span>*</span></label>
+                <select
+                  class="erp-select"
+                  formControlName="qualification"
+                  [class.erp-select--invalid]="isInvalid('qualification')"
+                >
+                  <option value="" disabled>Select qualification</option>
+                  @for (qual of qualifications; track qual) {
+                    <option [value]="qual">{{ qual }}</option>
+                  }
+                </select>
+                @if (isInvalid('qualification')) {
+                  <p class="erp-field-error">{{ getError('qualification') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Medical Registration No. <span>*</span></label>
+                <input
+                  type="text"
+                  class="erp-input"
+                  formControlName="registrationNo"
+                  placeholder="State medical council registration"
+                  [class.erp-input--invalid]="isInvalid('registrationNo')"
+                />
+                @if (isInvalid('registrationNo')) {
+                  <p class="erp-field-error">{{ getError('registrationNo') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Experience (Years) <span>*</span></label>
+                <input
+                  type="number"
+                  class="erp-input"
+                  formControlName="experienceYears"
+                  placeholder="Years of experience"
+                  min="0"
+                  max="60"
+                  [class.erp-input--invalid]="isInvalid('experienceYears')"
+                />
+                @if (isInvalid('experienceYears')) {
+                  <p class="erp-field-error">{{ getError('experienceYears') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Consultation Fee (₹) <span>*</span></label>
+                <input
+                  type="number"
+                  class="erp-input"
+                  formControlName="consultationFee"
+                  placeholder="Fee per consultation"
+                  min="0"
+                  [class.erp-input--invalid]="isInvalid('consultationFee')"
+                />
+                @if (isInvalid('consultationFee')) {
+                  <p class="erp-field-error">{{ getError('consultationFee') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Join Date <span>*</span></label>
+                <input
+                  type="date"
+                  class="erp-input"
+                  formControlName="joinDate"
+                  [class.erp-input--invalid]="isInvalid('joinDate')"
+                />
+                @if (isInvalid('joinDate')) {
+                  <p class="erp-field-error">{{ getError('joinDate') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="erp-form-col erp-form-col--6">
+              <div class="erp-field">
+                <label>Status <span>*</span></label>
+                <select class="erp-select" formControlName="status">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="erp-form-footer">
+            <button type="button" class="erp-btn erp-btn--secondary" (click)="toggleForm()">Cancel</button>
+            <button type="submit" class="erp-btn erp-btn--primary" [style.background]="'#1a6b5c'" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Saving...' : 'Save Doctor' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    } @else {
+      <div class="erp-table-wrap">
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th scope="col">Sr.</th>
+              <th scope="col">Employee ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Qualification</th>
+              <th scope="col">Reg. No.</th>
+              <th scope="col">Experience</th>
+              <th scope="col">Fee (₹)</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (doctor of doctorList; track doctor.id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td>{{ doctor.employeeId }}</td>
+                <td>{{ doctor.fullName }}</td>
+                <td>{{ doctor.department }}</td>
+                <td>{{ doctor.qualification }}</td>
+                <td>{{ doctor.registrationNo }}</td>
+                <td>{{ doctor.experienceYears }} yrs</td>
+                <td>{{ doctor.consultationFee }}</td>
+                <td>
+                  <span
+                    class="erp-status"
+                    [class.erp-status--active]="doctor.status === 'Active'"
+                    [class.erp-status--inactive]="doctor.status === 'Inactive'"
+                  >
+                    {{ doctor.status }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="erp-table-empty">No doctor records yet. Click "Add Doctor" to get started.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -3,9 +3,11 @@ import { AdminPlaceholder } from '../admin/admin-placeholder/admin-placeholder';
 import { AttendanceDashboard } from './attendance/attendance-dashboard';
 import { BankingDashboard } from './banking/banking-dashboard';
 import { EducationDashboard } from './education/education-dashboard';
+import { FacultyForm } from './education/faculty/faculty-form';
 import { ErpHub } from './erp-hub/erp-hub';
 import { ErpModuleLayout } from './erp-module-layout/erp-module-layout';
 import { ERP_MODULES, ErpModuleConfig } from './erp-module.config';
+import { DoctorForm } from './hospital/doctors/doctor-form';
 import { HospitalDashboard } from './hospital/hospital-dashboard';
 
 const DASHBOARD_MAP: Record<string, unknown> = {
@@ -13,6 +15,11 @@ const DASHBOARD_MAP: Record<string, unknown> = {
   hospital: HospitalDashboard,
   education: EducationDashboard,
   attendance: AttendanceDashboard,
+};
+
+const PAGE_COMPONENT_MAP: Record<string, Record<string, unknown>> = {
+  hospital: { doctors: DoctorForm },
+  education: { faculty: FacultyForm },
 };
 
 function buildModuleRoutes(config: ErpModuleConfig): Routes {
@@ -26,6 +33,17 @@ function buildModuleRoutes(config: ErpModuleConfig): Routes {
   config.menuItems
     .filter((item) => item.path !== 'dashboard')
     .forEach((item) => {
+      const pageComponent = PAGE_COMPONENT_MAP[config.id]?.[item.path];
+
+      if (pageComponent) {
+        children.push({
+          path: item.path,
+          component: pageComponent as never,
+          title: `${config.name} - ${item.label}`,
+        });
+        return;
+      }
+
       children.push({
         path: item.path,
         component: AdminPlaceholder,

@@ -50,8 +50,8 @@
       <div class="mod-card mod-panel">
         <h3>Quick Actions</h3>
         <div class="mod-quick-grid">
-          @for (action of quickActions; track action) {
-            <a routerLink="/erp/hospital/patients" class="mod-quick-btn">{{ action }}</a>
+          @for (action of quickActions; track action.label) {
+            <a [routerLink]="action.link" class="mod-quick-btn">{{ action.label }}</a>
           }
         </div>
       </div>

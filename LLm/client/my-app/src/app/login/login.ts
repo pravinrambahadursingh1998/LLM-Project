@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../auth-service';
+import { Helper } from '../helper';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +20,9 @@ export class Login {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private authService: AuthService,
+    private helper: Helper
   ) {
     this.loginForm = this.fb.group({
       username: ['', Validators.required],
@@ -35,18 +39,35 @@ export class Login {
 
     this.isLoading = true;
     this.errorMessage = '';
+    this.helper.showSpinner();
 
-    setTimeout(() => {
-      this.isLoading = false;
-      const username = data.username?.toLowerCase() || '';
+    const email = (data.username || '').trim().toLowerCase();
 
-      if (username.includes('admin')) {
-        this.router.navigate(['/erp/hub']);
-      } else if (username.includes('ai')) {
-        this.router.navigate(['/user/dashboard']);
-      } else {
-        this.router.navigate(['/erp/hub']);
-      }
-    }, 800);
+    this.authService
+      .login({
+        email,
+        password: data.password,
+        tenant_slug: 'default',
+      })
+      .subscribe({
+        next: (response) => {
+          this.isLoading = false;
+          this.helper.hideSpinner();
+
+          if (!response.success) {
+            this.errorMessage = response.message || 'Login failed';
+            return;
+          }
+
+          this.helper.showSuccess('Login successful');
+          this.router.navigateByUrl(response.user.redirect_path);
+        },
+        error: (error) => {
+          this.isLoading = false;
+          this.helper.hideSpinner();
+          this.errorMessage =
+            error?.error?.message || 'Invalid email or password. Please try again.';
+        },
+      });
   }
 }
