@@ -14,13 +14,16 @@ exports.up = function (knex) {
 
     table.string("password_hash", 255).notNullable();
 
+    // PostgreSQL handles enums beautifully via standard text check constraints
     table
-      .enum("status", ["PENDING", "APPROVED", "REJECTED"])
+      .enum("status", ["PENDING", "APPROVED", "REJECTED"], {
+        useNative: false, // Avoids creating global custom types in Postgres schema
+        enumName: "registration_status"
+      })
       .defaultTo("PENDING");
 
     table
       .bigInteger("approved_by")
-      .unsigned()
       .nullable()
       .references("id")
       .inTable("users");
@@ -28,7 +31,6 @@ exports.up = function (knex) {
 
     table
       .bigInteger("rejected_by")
-      .unsigned()
       .nullable()
       .references("id")
       .inTable("users");

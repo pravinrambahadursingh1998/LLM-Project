@@ -6,7 +6,10 @@ exports.up = function (knex) {
   return knex.schema.createTable("terms_versions", function (table) {
     table.bigIncrements("id").primary();
     table.string("version", 20).notNullable();
-    table.specificType("content", "LONGTEXT");
+    
+    // ✅ Replaced MySQL "LONGTEXT" with standard PostgreSQL text type
+    table.text("content").notNullable(); 
+    
     table.boolean("is_active").defaultTo(true);
     table.timestamp("created_at").defaultTo(knex.fn.now());
   });

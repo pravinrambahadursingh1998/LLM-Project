@@ -6,9 +6,9 @@ exports.up = function (knex) {
   return knex.schema.createTable("password_reset_otps", function (table) {
     table.bigIncrements("id").primary();
 
+    // ✅ Removed MySQL .unsigned() to align perfectly with PostgreSQL bigint keys
     table
       .bigInteger("user_id")
-      .unsigned()
       .notNullable()
       .references("id")
       .inTable("users")

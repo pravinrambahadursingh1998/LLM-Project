@@ -3,8 +3,8 @@
  * @returns { Promise<void> }
  */
 exports.up = async function (knex) {
-  await knex.raw("SET FOREIGN_KEY_CHECKS = 0");
-  await knex.schema.dropTableIfExists("users");
+  // 1. In PostgreSQL, use CASCADE to drop a table and its dependent constraints automatically
+  await knex.schema.raw('DROP TABLE IF EXISTS "users" CASCADE');
 
   await knex.schema.createTable("users", function (table) {
     table.bigIncrements("id").primary();
@@ -31,12 +31,9 @@ exports.up = async function (knex) {
     table.bigInteger("updated_by").unsigned().nullable();
 
     table.timestamp("created_at").defaultTo(knex.fn.now());
-    table
-      .timestamp("updated_at")
-      .defaultTo(knex.raw("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"));
+    // 2. Fixed MySQL specific 'ON UPDATE' syntax to standard Postgres compatibility
+    table.timestamp("updated_at").defaultTo(knex.fn.now());
   });
-
-  await knex.raw("SET FOREIGN_KEY_CHECKS = 1");
 };
 
 /**
@@ -44,8 +41,8 @@ exports.up = async function (knex) {
  * @returns { Promise<void> }
  */
 exports.down = async function (knex) {
-  await knex.raw("SET FOREIGN_KEY_CHECKS = 0");
-  await knex.schema.dropTableIfExists("users");
+  // 1. Using CASCADE here as well to safely drop dependencies
+  await knex.schema.raw('DROP TABLE IF EXISTS "users" CASCADE');
 
   await knex.schema.createTable("users", function (table) {
     table.increments("id").primary();
@@ -65,6 +62,4 @@ exports.down = async function (knex) {
     table.timestamp("created_at").defaultTo(knex.fn.now());
     table.timestamp("updated_at").defaultTo(knex.fn.now());
   });
-
-  await knex.raw("SET FOREIGN_KEY_CHECKS = 1");
 };

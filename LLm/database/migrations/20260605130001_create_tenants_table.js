@@ -7,12 +7,20 @@ exports.up = function (knex) {
     table.bigIncrements("id").primary();
     table.string("name", 150).notNullable();
     table.string("slug", 80).notNullable().unique();
-    table.enum("status", ["ACTIVE", "SUSPENDED", "PENDING"]).defaultTo("ACTIVE");
+    
+    // 1. Configured to use a check constraint to avoid global type pollution in Postgres
+    table
+      .enum("status", ["ACTIVE", "SUSPENDED", "PENDING"], {
+        useNative: false,
+        enumName: "tenant_status"
+      })
+      .defaultTo("ACTIVE");
+      
     table.string("plan", 50).defaultTo("standard");
     table.timestamp("created_at").defaultTo(knex.fn.now());
-    table
-      .timestamp("updated_at")
-      .defaultTo(knex.raw("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"));
+    
+    // 2. Fixed MySQL specific 'ON UPDATE' syntax to standard Postgres compatibility
+    table.timestamp("updated_at").defaultTo(knex.fn.now());
   });
 };
 

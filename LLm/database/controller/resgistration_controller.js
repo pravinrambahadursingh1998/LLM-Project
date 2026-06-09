@@ -1,6 +1,28 @@
 const Registration = require("../models/resgistration_modal");
 const TermsVersion = require("../models/terms_version_modal");
+const loadmodule = require("../models/erp_module_modal")
 const bcrypt = require("bcryptjs");
+
+
+const loadModules = (req, res) => {
+  loadmodule.fetchAll()
+    .then((modules) => {
+      return res.status(200).json({
+        message: "Module Fetched Successfully",
+        success: true,
+        data:modules
+      });
+    })
+    .catch((error) => {
+      console.error("Error loading modules:", error);
+
+      return res.status(500).json({
+        message: "Server Error",
+        success: false,
+        data:error
+      });
+    });
+};
 
 const addRegistration = async (req, res) => {
   console.log('req.body', req.body);
@@ -66,5 +88,5 @@ const addRegistration = async (req, res) => {
 };
 
 module.exports = {
-  addRegistration,
+  addRegistration, loadModules
 };

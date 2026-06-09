@@ -133,6 +133,11 @@ export class AuthService {
     );
   }
 
+  modules(): Observable<any>{
+     return this.http.get(`${API_BASE_URL}/api/registration/modules`);
+   
+  }
+
   submitRegistration(payload: RegistrationPayload): Observable<any> {
     return this.http.post(
       `${API_BASE_URL}/api/registration/add_registration`,

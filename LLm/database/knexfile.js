@@ -2,7 +2,7 @@ require("dotenv").config();
 
 module.exports = {
   development: {
-    client: "mysql2",
+    client: "pg",
     connection: {
       host: process.env.DB_HOST,
       user: process.env.DB_USER,

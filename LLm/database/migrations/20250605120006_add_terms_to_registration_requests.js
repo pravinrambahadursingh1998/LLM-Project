@@ -4,7 +4,8 @@
  */
 exports.up = function (knex) {
   return knex.schema.alterTable("registration_requests", function (table) {
-    table.bigInteger("terms_version_id").unsigned().nullable();
+    // ✅ Removed MySQL .unsigned() so it maps cleanly to PostgreSQL bigint
+    table.bigInteger("terms_version_id").nullable();
     table.timestamp("terms_accepted_at").nullable();
 
     table

@@ -22,6 +22,7 @@ router.get("/user/getUser/:id", authenticate, resolveTenant, UserController.getS
 router.put("/user/updateUser", authenticate, resolveTenant, UserController.updateUser);
 
 router.get("/terms/active", TermsController.getActiveTerms);
+router.get("/registration/modules",RegistrationController.loadModules)
 router.post("/registration/add_registration", RegistrationController.addRegistration);
 
 router.post("/forgot-password/send-otp", ForgotPasswordController.sendOtp);

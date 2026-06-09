@@ -4,7 +4,13 @@
  */
 exports.up = function (knex) {
   return knex.schema.alterTable("registration_requests", function (table) {
-    table.enum("gender", ["Male", "Female", "Other"]).nullable();
+    // ✅ Configured to use a check constraint to avoid global type pollution in Postgres
+    table
+      .enum("gender", ["Male", "Female", "Other"], {
+        useNative: false,
+        enumName: "user_gender"
+      })
+      .nullable();
   });
 };
 
