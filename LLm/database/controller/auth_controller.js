@@ -3,7 +3,19 @@ const User = require("../models/user_modal");
 const Tenant = require("../models/tenant_modal");
 const { signToken } = require("../middleware/auth");
 
-function getRedirectPath(roleName) {
+const PORTAL_REDIRECTS = {
+  banking: "/erp/banking/dashboard",
+  hospital: "/erp/hospital/dashboard",
+  education: "/erp/education/dashboard",
+  attendance: "/erp/attendance/dashboard",
+  ai: "/user/dashboard",
+};
+
+function getRedirectPath(roleName, portalCode) {
+  if (portalCode && PORTAL_REDIRECTS[portalCode]) {
+    return PORTAL_REDIRECTS[portalCode];
+  }
+
   switch (roleName) {
     case "AI_USER":
       return "/user/dashboard";
@@ -16,7 +28,7 @@ function getRedirectPath(roleName) {
   }
 }
 
-function buildAuthUser(user) {
+function buildAuthUser(user, portalCode) {
   const role = user.related("role")?.toJSON?.() || null;
   const tenant = user.related("tenant")?.toJSON?.() || null;
 
@@ -35,7 +47,7 @@ function buildAuthUser(user) {
           slug: tenant.slug,
         }
       : null,
-    redirect_path: getRedirectPath(role?.role_name),
+    redirect_path: getRedirectPath(role?.role_name, portalCode),
   };
 }
 
@@ -44,6 +56,7 @@ const login = async (req, res) => {
     const email = req.body.email?.trim().toLowerCase();
     const password = req.body.password;
     const tenantSlug = req.body.tenant_slug?.trim() || "default";
+    const portalCode = req.body.portal_code?.trim() || null;
 
     if (!email || !password) {
       return res.status(400).json({
@@ -101,7 +114,7 @@ const login = async (req, res) => {
 
     await user.save({ last_login: new Date() }, { patch: true });
 
-    const authUser = buildAuthUser(user);
+    const authUser = buildAuthUser(user, portalCode);
     const token = signToken({
       user_id: authUser.id,
       email: authUser.email,
@@ -109,6 +122,7 @@ const login = async (req, res) => {
       role_name: authUser.role_name,
       tenant_id: authUser.tenant_id,
       tenant_slug: authUser.tenant?.slug || null,
+      portal_code: portalCode,
     });
 
     return res.status(200).json({
@@ -143,7 +157,7 @@ const getMe = async (req, res) => {
     return res.status(200).json({
       message: "Profile fetched successfully",
       success: true,
-      user: buildAuthUser(user),
+      user: buildAuthUser(user, req.user?.portal_code || null),
       tenant: req.tenant || null,
     });
   } catch (error) {

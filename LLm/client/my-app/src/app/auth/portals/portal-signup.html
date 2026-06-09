@@ -1,0 +1,389 @@
+@if (portal) {
+<div
+  class="auth-page portal-auth portal-auth--signup"
+  [class.portal-auth--banking-wizard]="isBankingWizard"
+  [style.--portal-accent]="portal.accent"
+  [style.--portal-accent-dark]="portal.accentDark"
+  [style.--portal-gradient]="portal.visualGradient"
+>
+  <a routerLink="/auth" class="auth-crown portal-back-link" title="All portals">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+    </svg>
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-visual portal-visual">
+      <div class="auth-sphere auth-sphere--lg"></div>
+      <div class="auth-sphere auth-sphere--md"></div>
+      <div class="auth-sphere auth-sphere--sm"></div>
+      <div class="auth-sphere auth-sphere--curve"></div>
+
+      <div class="auth-visual-content">
+        <span class="portal-badge">{{ portal.tagline }}</span>
+        <h1>{{ portal.name }}</h1>
+        <h2>CREATE ACCOUNT</h2>
+        <p>{{ portal.description }}</p>
+      </div>
+    </div>
+
+    <div class="auth-form-panel portal-form-panel">
+      <div class="portal-form-header">
+        <span class="portal-chip">{{ portal.name }}</span>
+        <h2>{{ portal.signupTitle }}</h2>
+        <p class="auth-subtitle">{{ portal.signupSubtitle }}</p>
+      </div>
+
+      @if (isBankingWizard) {
+        @if (bankingUiOnly) {
+          <p class="banking-demo-note">
+            Demo onboarding — complete all 7 steps without a backend connection.
+          </p>
+        }
+
+        <div class="banking-steps">
+          @for (step of bankingSteps; track step.id) {
+            <div
+              class="banking-step"
+              [class.banking-step--done]="isStepDone(step.id)"
+              [class.banking-step--active]="isStepActive(step.id)"
+            >
+              <span class="banking-step-index">
+                @if (isStepDone(step.id)) {
+                  ✓
+                } @else {
+                  {{ step.id }}
+                }
+              </span>
+              <span class="banking-step-label">{{ step.label }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      @if (!isBankingWizard || currentStep === 1) {
+        <form class="signup-form" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div class="signup-form-fields">
+            <div class="portal-fields portal-fields--signup">
+              @for (field of fields; track field.key) {
+                @if (field.key !== 'password') {
+                  <div class="auth-field-group" [class.portal-field--half]="field.halfWidth">
+                    <label class="portal-field-label" [for]="'signup-' + field.key">
+                      {{ field.label }}
+                      @if (field.required) {
+                        <span class="portal-field-required">*</span>
+                      }
+                    </label>
+                    @if (field.type === 'select') {
+                      <div class="auth-field">
+                        <select
+                          class="auth-input auth-select"
+                          [formControlName]="field.key"
+                          [id]="'signup-' + field.key"
+                        >
+                          <option value="" disabled selected hidden>{{ field.placeholder }}</option>
+                          @for (opt of field.options; track opt.value) {
+                            <option [value]="opt.value">{{ opt.label }}</option>
+                          }
+                        </select>
+                      </div>
+                    } @else {
+                      <div class="auth-field">
+                        <input
+                          [type]="field.type"
+                          [formControlName]="field.key"
+                          [id]="'signup-' + field.key"
+                          [placeholder]="field.placeholder"
+                          [attr.autocomplete]="field.type === 'email' ? 'email' : field.type === 'tel' ? 'tel' : 'off'"
+                          class="auth-input"
+                          [class.auth-input--invalid]="isInvalid(field.key)"
+                        />
+                      </div>
+                    }
+                  </div>
+                }
+              }
+
+              <div class="auth-field-group portal-field--half">
+                <label class="portal-field-label" for="signup-password">
+                  Password
+                  <span class="portal-field-required">*</span>
+                </label>
+                <div class="auth-field">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    formControlName="password"
+                    id="signup-password"
+                    placeholder="Create password (min. 6 characters)"
+                    autocomplete="new-password"
+                    class="auth-input auth-input--password"
+                    [class.auth-input--invalid]="isInvalid('password')"
+                  />
+                  <button type="button" class="auth-show-btn" (click)="showPassword = !showPassword">
+                    {{ showPassword ? 'HIDE' : 'SHOW' }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field-group portal-field--half">
+                <label class="portal-field-label" for="signup-confirm-password">
+                  Confirm Password
+                  <span class="portal-field-required">*</span>
+                </label>
+                <div class="auth-field">
+                  <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    formControlName="confirmPassword"
+                    id="signup-confirm-password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    class="auth-input auth-input--password"
+                    [class.auth-input--invalid]="isInvalid('confirmPassword')"
+                  />
+                  <button type="button" class="auth-show-btn" (click)="showConfirmPassword = !showConfirmPassword">
+                    {{ showConfirmPassword ? 'HIDE' : 'SHOW' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="signup-form-actions">
+            <div class="auth-options auth-options--terms">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" formControlName="agreeTerms" />
+                I agree to the
+                <button type="button" class="auth-terms-link" (click)="openTermsModal()">
+                  terms and conditions
+                </button>
+                @if (activeTerms) {
+                  <span class="auth-terms-version">(v{{ activeTerms.version }})</span>
+                }
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="auth-btn-primary portal-btn-primary signup-submit-btn"
+              [disabled]="isLoading"
+            >
+              {{ isLoading ? portal.submitButtonLoadingLabel : portal.submitButtonLabel }}
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (isBankingWizard && currentStep === 2) {
+        <div class="banking-step-panel">
+          <h3 class="banking-step-title">Verify Email</h3>
+          <p class="auth-subtitle">
+            Enter the 6-digit code sent to
+            <span class="auth-email-highlight">{{ registeredEmail }}</span>
+          </p>
+
+          <form [formGroup]="otpForm" (ngSubmit)="verifyEmailOtp()">
+            <div class="otp-inputs" formArrayName="digits">
+              @for (digit of otpDigits.controls; track $index) {
+                <input
+                  #otpInput
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  class="otp-input"
+                  [class.otp-input--invalid]="otpSubmitted && otpForm.invalid"
+                  [formControlName]="$index"
+                  (input)="onDigitInput($event, $index)"
+                  (keydown)="onDigitKeydown($event, $index)"
+                  (paste)="onPaste($event)"
+                />
+              }
+            </div>
+
+            <button type="submit" class="auth-btn-primary portal-btn-primary" [disabled]="isLoading">
+              {{ isLoading ? 'Verifying...' : 'Verify Email OTP' }}
+            </button>
+          </form>
+
+          @if (bankingUiOnly) {
+            <p class="banking-otp-hint">Demo OTP: <strong>123456</strong></p>
+          }
+
+          <p class="auth-resend">
+            Didn't receive the code?
+            <button type="button" class="auth-link-btn" [disabled]="isResendingOtp" (click)="sendEmailOtp()">
+              {{ isResendingOtp ? 'Resending...' : 'Resend OTP' }}
+            </button>
+          </p>
+        </div>
+      }
+
+      @if (isBankingWizard && currentStep === 3) {
+        <div class="banking-step-panel">
+          <h3 class="banking-step-title">Verify Mobile OTP</h3>
+          <p class="auth-subtitle">
+            Enter the 6-digit code sent to
+            <span class="auth-email-highlight">{{ registeredMobile }}</span>
+          </p>
+
+          <form [formGroup]="otpForm" (ngSubmit)="verifyMobileOtp()">
+            <div class="otp-inputs" formArrayName="digits">
+              @for (digit of otpDigits.controls; track $index) {
+                <input
+                  #otpInput
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  class="otp-input"
+                  [class.otp-input--invalid]="otpSubmitted && otpForm.invalid"
+                  [formControlName]="$index"
+                  (input)="onDigitInput($event, $index)"
+                  (keydown)="onDigitKeydown($event, $index)"
+                  (paste)="onPaste($event)"
+                />
+              }
+            </div>
+
+            <button type="submit" class="auth-btn-primary portal-btn-primary" [disabled]="isLoading">
+              {{ isLoading ? 'Verifying...' : 'Verify Mobile OTP' }}
+            </button>
+          </form>
+
+          @if (bankingUiOnly) {
+            <p class="banking-otp-hint">Demo OTP: <strong>123456</strong></p>
+          }
+
+          <p class="auth-resend">
+            Didn't receive the code?
+            <button type="button" class="auth-link-btn" [disabled]="isResendingOtp" (click)="sendMobileOtp()">
+              {{ isResendingOtp ? 'Resending OTP' : 'Resend OTP' }}
+            </button>
+          </p>
+        </div>
+      }
+
+      @if (isBankingWizard && currentStep === 4) {
+        <div class="banking-step-panel">
+          <h3 class="banking-step-title">Upload KYC Documents</h3>
+          <p class="auth-subtitle">Upload identity proof, address proof, and a recent photograph.</p>
+
+          <div class="kyc-upload-grid">
+            <label class="kyc-upload-card">
+              <span class="kyc-upload-title">ID Proof (Aadhaar / PAN)</span>
+              <span class="kyc-upload-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+              </span>
+              <input type="file" accept="image/*,.pdf" (change)="onKycFileSelected($event, 'idProof')" />
+              <span class="kyc-upload-name" [class.kyc-upload-name--selected]="kycFiles.idProof">
+                {{ kycFiles.idProof?.name || 'Choose file' }}
+              </span>
+            </label>
+
+            <label class="kyc-upload-card">
+              <span class="kyc-upload-title">Address Proof</span>
+              <span class="kyc-upload-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+              </span>
+              <input type="file" accept="image/*,.pdf" (change)="onKycFileSelected($event, 'addressProof')" />
+              <span class="kyc-upload-name" [class.kyc-upload-name--selected]="kycFiles.addressProof">
+                {{ kycFiles.addressProof?.name || 'Choose file' }}
+              </span>
+            </label>
+
+            <label class="kyc-upload-card">
+              <span class="kyc-upload-title">Passport Photo</span>
+              <span class="kyc-upload-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+              </span>
+              <input type="file" accept="image/*" (change)="onKycFileSelected($event, 'photo')" />
+              <span class="kyc-upload-name" [class.kyc-upload-name--selected]="kycFiles.photo">
+                {{ kycFiles.photo?.name || 'Choose file' }}
+              </span>
+            </label>
+          </div>
+
+          <div class="banking-step-actions">
+            <button
+              type="button"
+              class="auth-btn-primary portal-btn-primary"
+              [disabled]="isLoading"
+              (click)="submitKycDocuments()"
+            >
+              {{ isLoading ? 'Uploading...' : 'Submit KYC Documents' }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (isBankingWizard && currentStep === 5) {
+        <div class="banking-step-panel banking-step-panel--status">
+          <div class="banking-status-icon banking-status-icon--pending">
+            <span class="banking-spinner"></span>
+          </div>
+          <h3 class="banking-step-title">Branch Approval</h3>
+          <p class="auth-subtitle">
+            Your application is under review at branch
+            <strong>{{ branchCode || 'your selected branch' }}</strong>.
+          </p>
+          <p class="banking-status-note">
+            {{ isProcessingBranch ? 'Verifying documents and branch records...' : 'Waiting for branch approval.' }}
+          </p>
+        </div>
+      }
+
+      @if (isBankingWizard && currentStep === 6) {
+        <div class="banking-step-panel banking-step-panel--status">
+          <div class="banking-status-icon banking-status-icon--success">✓</div>
+          <h3 class="banking-step-title">Account Number Generated</h3>
+          <p class="auth-subtitle">Your savings account has been opened successfully.</p>
+          <div class="banking-account-number">{{ accountNumber }}</div>
+          <button type="button" class="auth-btn-primary portal-btn-primary" (click)="activateInternetBanking()">
+            Activate Internet Banking
+          </button>
+        </div>
+      }
+
+      @if (isBankingWizard && currentStep === 7) {
+        <div class="banking-step-panel banking-step-panel--status">
+          <div class="banking-status-icon banking-status-icon--success">✓</div>
+          <h3 class="banking-step-title">Internet Banking Activated</h3>
+          <p class="auth-subtitle">
+            You can now sign in with your registered email and password to access internet banking.
+          </p>
+          <button type="button" class="auth-btn-primary portal-btn-primary" (click)="goToLogin()">
+            Go to Bank Sign In
+          </button>
+        </div>
+      }
+
+      @if (!isBankingWizard || currentStep === 1) {
+        <p class="auth-footer">
+          Already have an account?
+          <a [routerLink]="portal.loginRoute">Sign In</a>
+        </p>
+      }
+    </div>
+  </div>
+</div>
+}
+
+@if (showTermsModal && activeTerms) {
+  <div class="terms-modal-backdrop" (click)="closeTermsModal()">
+    <div class="terms-modal" (click)="$event.stopPropagation()">
+      <div class="terms-modal-header">
+        <h3>Terms and Conditions</h3>
+        <span class="terms-modal-version">Version {{ activeTerms.version }}</span>
+        <button type="button" class="terms-modal-close" (click)="closeTermsModal()">×</button>
+      </div>
+      <div class="terms-modal-body">{{ activeTerms.content }}</div>
+      <div class="terms-modal-footer">
+        <button type="button" class="auth-btn-primary portal-btn-primary" (click)="closeTermsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+}
