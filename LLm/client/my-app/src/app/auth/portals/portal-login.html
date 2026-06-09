@@ -1,0 +1,132 @@
+@if (portal) {
+<div
+  class="auth-page portal-auth"
+  [style.--portal-accent]="portal.accent"
+  [style.--portal-accent-dark]="portal.accentDark"
+  [style.--portal-gradient]="portal.visualGradient"
+>
+  <a routerLink="/auth" class="auth-crown portal-back-link" title="All portals">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+    </svg>
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-visual portal-visual">
+      <div class="auth-sphere auth-sphere--lg"></div>
+      <div class="auth-sphere auth-sphere--md"></div>
+      <div class="auth-sphere auth-sphere--sm"></div>
+      <div class="auth-sphere auth-sphere--curve"></div>
+
+      <div class="auth-visual-content">
+        <span class="portal-badge">{{ portal.tagline }}</span>
+        <h1>{{ portal.name }}</h1>
+        <h2>SECURE ACCESS</h2>
+        <p>{{ portal.description }}</p>
+      </div>
+    </div>
+
+    <div class="auth-form-panel portal-form-panel">
+      <div class="portal-form-header">
+        <span class="portal-chip">{{ portal.name }}</span>
+        <h2>{{ portal.loginTitle }}</h2>
+        <p class="auth-subtitle">{{ portal.loginSubtitle }}</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="portal-fields">
+          @for (field of fields; track field.key) {
+            @if (field.type !== 'password') {
+              <div class="auth-field-group" [class.portal-field--half]="field.halfWidth">
+                <label class="portal-field-label" [for]="'login-' + field.key">
+                  {{ field.label }}
+                  @if (field.required) {
+                    <span class="portal-field-required">*</span>
+                  }
+                </label>
+                @if (field.type === 'select') {
+                  <div class="auth-field">
+                    <select
+                      class="auth-input auth-select"
+                      [formControlName]="field.key"
+                      [id]="'login-' + field.key"
+                    >
+                      <option value="" disabled selected hidden>{{ field.placeholder }}</option>
+                      @for (opt of field.options; track opt.value) {
+                        <option [value]="opt.value">{{ opt.label }}</option>
+                      }
+                    </select>
+                  </div>
+                } @else {
+                  <div class="auth-field">
+                    <input
+                      [type]="field.type"
+                      [formControlName]="field.key"
+                      [id]="'login-' + field.key"
+                      [placeholder]="field.placeholder"
+                      [attr.autocomplete]="field.type === 'email' ? 'email' : 'off'"
+                      class="auth-input"
+                    />
+                  </div>
+                }
+              </div>
+            }
+          }
+        </div>
+
+        @for (field of fields; track field.key) {
+          @if (field.type === 'password') {
+            <div class="auth-field-group portal-field--full">
+              <label class="portal-field-label" [for]="'login-' + field.key">
+                {{ field.label }}
+                @if (field.required) {
+                  <span class="portal-field-required">*</span>
+                }
+              </label>
+              <div class="auth-field">
+                <input
+                  [type]="showPassword ? 'text' : 'password'"
+                  [formControlName]="field.key"
+                  [id]="'login-' + field.key"
+                  [placeholder]="field.placeholder"
+                  autocomplete="current-password"
+                  class="auth-input auth-input--password"
+                />
+                <button type="button" class="auth-show-btn" (click)="showPassword = !showPassword">
+                  {{ showPassword ? 'HIDE' : 'SHOW' }}
+                </button>
+              </div>
+            </div>
+          }
+        }
+
+        <div class="auth-options">
+          <label class="auth-checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            Remember me
+          </label>
+          <a [routerLink]="portal.forgotPasswordRoute" class="auth-link">Forgot Password?</a>
+        </div>
+
+        @if (errorMessage) {
+          <p class="auth-error">{{ errorMessage }}</p>
+        }
+
+        <button type="submit" class="auth-btn-primary portal-btn-primary" [disabled]="isLoading">
+          {{ isLoading ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account?
+        <a [routerLink]="portal.signupRoute">Sign Up</a>
+      </p>
+
+      <p class="portal-switch-footer">
+        Switch portal:
+        <a routerLink="/auth">View all portals</a>
+      </p>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,26 @@
+<div class="portal-hub-page">
+  <div class="portal-hub-header">
+    <span class="portal-hub-badge">Multi-Tenant Platform</span>
+    <h1>Choose Your Portal</h1>
+    <p>Select the module you want to sign in or register for.</p>
+  </div>
+
+  <div class="portal-hub-grid">
+    @for (portal of portals; track portal.id) {
+      <div class="portal-hub-item">
+        <div class="portal-hub-card" [style.--portal-accent]="portal.accent">
+          <div class="portal-hub-card-accent"></div>
+          <div class="card-body">
+            <span class="portal-hub-tag">{{ portal.tagline }}</span>
+            <h3>{{ portal.name }}</h3>
+            <p>{{ portal.description }}</p>
+            <div class="portal-hub-actions">
+              <a [routerLink]="portal.loginRoute" class="portal-hub-btn portal-hub-btn--primary">Sign In</a>
+              <a [routerLink]="portal.signupRoute" class="portal-hub-btn portal-hub-btn--secondary">Sign Up</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

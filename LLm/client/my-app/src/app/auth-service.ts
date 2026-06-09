@@ -23,6 +23,50 @@ export interface RegistrationPayload {
   gender?: string | null;
   password: string;
   terms_version_id: number;
+  portal_code?: string;
+  tenant_slug?: string;
+  metadata?: Record<string, string>;
+}
+
+export type BankingOnboardingStep =
+  | 'REGISTERED'
+  | 'EMAIL_VERIFIED'
+  | 'MOBILE_VERIFIED'
+  | 'KYC_UPLOADED'
+  | 'BRANCH_APPROVAL'
+  | 'ACCOUNT_GENERATED'
+  | 'INTERNET_BANKING_ACTIVE';
+
+export interface BankingRegistration {
+  id: number;
+  first_name: string;
+  last_name?: string | null;
+  email: string;
+  mobile?: string | null;
+  portal_code?: string;
+  tenant_slug?: string;
+  metadata?: Record<string, string>;
+  status: string;
+  onboarding_step: BankingOnboardingStep;
+  email_verified_at?: string | null;
+  mobile_verified_at?: string | null;
+  account_number?: string | null;
+  internet_banking_activated_at?: string | null;
+  created_at?: string;
+}
+
+export interface KycDocumentPayload {
+  name: string;
+  data?: string;
+}
+
+export interface BankingKycPayload {
+  registration_id: number;
+  documents: {
+    idProof: KycDocumentPayload;
+    addressProof: KycDocumentPayload;
+    photo: KycDocumentPayload;
+  };
 }
 
 export interface ResetPasswordPayload {
@@ -53,6 +97,8 @@ export interface LoginPayload {
   email: string;
   password: string;
   tenant_slug?: string;
+  portal_code?: string;
+  portal_metadata?: Record<string, string>;
 }
 
 export interface LoginResponse {
@@ -74,6 +120,8 @@ export class AuthService {
         email: payload.email,
         password: payload.password,
         tenant_slug: payload.tenant_slug || 'default',
+        portal_code: payload.portal_code,
+        portal_metadata: payload.portal_metadata,
       })
       .pipe(
         tap((response) => {
@@ -138,6 +186,46 @@ export class AuthService {
       `${API_BASE_URL}/api/registration/add_registration`,
       payload
     );
+  }
+
+  sendBankingEmailOtp(registrationId: number): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/send-email-otp`, {
+      registration_id: registrationId,
+    });
+  }
+
+  verifyBankingEmailOtp(registrationId: number, otp: string): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/verify-email-otp`, {
+      registration_id: registrationId,
+      otp,
+    });
+  }
+
+  sendBankingMobileOtp(registrationId: number): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/send-mobile-otp`, {
+      registration_id: registrationId,
+    });
+  }
+
+  verifyBankingMobileOtp(registrationId: number, otp: string): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/verify-mobile-otp`, {
+      registration_id: registrationId,
+      otp,
+    });
+  }
+
+  uploadBankingKyc(payload: BankingKycPayload): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/upload-kyc`, payload);
+  }
+
+  finalizeBankingOnboarding(registrationId: number): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/api/registration/finalize-banking`, {
+      registration_id: registrationId,
+    });
+  }
+
+  getBankingRegistrationStatus(registrationId: number): Observable<any> {
+    return this.http.get(`${API_BASE_URL}/api/registration/status/${registrationId}`);
   }
 
   sendForgotPasswordOtp(email: string): Observable<any> {

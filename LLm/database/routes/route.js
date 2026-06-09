@@ -23,6 +23,13 @@ router.put("/user/updateUser", authenticate, resolveTenant, UserController.updat
 
 router.get("/terms/active", TermsController.getActiveTerms);
 router.post("/registration/add_registration", RegistrationController.addRegistration);
+router.post("/registration/send-email-otp", RegistrationController.sendEmailOtp);
+router.post("/registration/verify-email-otp", RegistrationController.verifyEmailOtp);
+router.post("/registration/send-mobile-otp", RegistrationController.sendMobileOtp);
+router.post("/registration/verify-mobile-otp", RegistrationController.verifyMobileOtp);
+router.post("/registration/upload-kyc", RegistrationController.uploadKycDocuments);
+router.post("/registration/finalize-banking", RegistrationController.finalizeBankingOnboarding);
+router.get("/registration/status/:id", RegistrationController.getRegistrationStatus);
 
 router.post("/forgot-password/send-otp", ForgotPasswordController.sendOtp);
 router.post("/forgot-password/verify-otp", ForgotPasswordController.verifyOtp);

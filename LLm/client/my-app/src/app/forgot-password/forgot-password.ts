@@ -1,30 +1,42 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth-service';
 import { Helper } from '../helper';
+import { AuthPortalConfig, getAuthPortal } from '../auth/portals/auth-portal.config';
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './forgot-password.html',
-  styleUrls: ['./forgot-password.css', '../auth/auth-shared.css'],
+  styleUrls: ['./forgot-password.css', '../auth/auth-shared.css', '../auth/portals/portal-login.css'],
 })
 export class ForgotPassword {
   emailForm: FormGroup;
   isLoading = false;
+  portal: AuthPortalConfig | null = null;
+  loginRoute = '/auth';
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private route: ActivatedRoute,
     private authService: AuthService,
     private helper: Helper
   ) {
     this.emailForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
+
+    const portalId = this.route.snapshot.data['portalId'] as string | undefined;
+    if (portalId) {
+      this.portal = getAuthPortal(portalId) || null;
+      if (this.portal) {
+        this.loginRoute = this.portal.loginRoute;
+      }
+    }
   }
 
   isInvalid(field: string): boolean {
